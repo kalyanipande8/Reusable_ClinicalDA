@@ -1,0 +1,80 @@
+---
+title: "User Guide: ClinicalAnalyticsR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{User Guide: ClinicalAnalyticsR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+# library(ClinicalAnalyticsR) # In a real scenario, this would be loaded
+library(dplyr)
+library(ggplot2)
+library(plotly)
+```
+
+## Introduction
+
+`ClinicalAnalyticsR` provides standardized tools for processing and visualizing clinical data.
+
+## Data Processing
+
+Use `standardize_clinical_data()` to clean your dataset.
+
+```{r example-process}
+# Mocking the function for the vignette if package not installed
+standardize_clinical_data <- function(data, patient_col = "subject_id", obs_col = "result", date_col = "visit_date") {
+  data %>%
+    rename(
+      PatientID = all_of(patient_col),
+      Observation = all_of(obs_col),
+      Date = all_of(date_col)
+    ) %>%
+    mutate(
+      Date = as.Date(Date),
+      Observation = as.numeric(as.character(Observation))
+    ) %>%
+    filter(!is.na(Observation))
+}
+
+raw_data <- data.frame(
+  subject_id = c("P001", "P001", "P002", "P002"),
+  visit_date = c("2023-01-01", "2023-02-01", "2023-01-15", "2023-03-10"),
+  result = c("120", "118", "130", "128")
+)
+
+clean_data <- standardize_clinical_data(raw_data)
+head(clean_data)
+```
+
+## Visualization
+
+Create plots with `plot_clinical_trends()`.
+
+```{r example-plot, fig.width=6, fig.height=4}
+# Mocking the function for the vignette
+plot_clinical_trends <- function(data, type = "static") {
+  p <- ggplot(data, aes(x = Date, y = Observation, group = PatientID, color = PatientID)) +
+    geom_line() +
+    geom_point() +
+    theme_minimal() +
+    labs(title = "Clinical Observations Over Time", x = "Date", y = "Value")
+
+  if (type == "interactive") {
+    # return(ggplotly(p)) # Requires plotly installed and rendering context
+    return(p)
+  } else {
+    return(p)
+  }
+}
+
+plot_clinical_trends(clean_data, type = "static")
+```

@@ -1,0 +1,18 @@
+Package: ClinicalAnalyticsR
+Title: Reusable Clinical Data Analytics Suite
+Version: 0.1.0
+Authors@R: person("Kalyani", "Pande", email = "kalyani.pande@stonybrook.edu", role = c("aut", "cre"))
+Description: A suite of reusable R components for standardized data processing, analytics, and visualization of clinical observations. Includes tools for ggplot2 and Plotly visualizations.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Imports:
+    dplyr,
+    ggplot2,
+    plotly,
+    tidyr
+Suggests:
+    testthat,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
